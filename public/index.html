@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183b31">
+  <title>Sahakar Setu | Cooperative assistant</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M8 35c7-7 13-10 20-12M9 39c9-7 18-10 30-12M18 40c7-5 14-7 22-9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M25 24c-2-9 2-15 13-18 1 10-4 16-13 18Z" fill="currentColor"/><path d="M22 23c-8 0-13-5-14-13 9 0 14 5 14 13Z" fill="currentColor" opacity=".75"/></svg>
+        </div>
+        <div><strong>Sahakar Setu</strong><span data-i18n="brandSub">Cooperative assistant</span></div>
+      </div>
+      <div class="nav-label" data-i18n="workspace">WORKSPACE</div>
+      <nav id="navigation" aria-label="Workspace navigation"></nav>
+      <div class="sidebar-bottom">
+        <div class="field-note">
+          <div class="note-icon" data-icon="radio"></div>
+          <div><strong data-i18n="fieldReady">Field-ready access</strong><p data-i18n="fieldSub">Web, mobile & voice support</p></div>
+        </div>
+        <div class="sidebar-foot"><span class="tiny-mark">SS</span><span data-i18n="initiative">Cooperative knowledge hub</span></div>
+      </div>
+    </aside>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span data-i18n="workspaceTitle">Workspace</span><span class="crumb-divider">/</span><strong id="current-page">Assistant</strong></div>
+        <label class="language-control"><span data-icon="globe"></span><span class="sr-only" data-i18n="language">Language</span>
+          <select id="language" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option></select>
+          <span class="chevron" data-icon="chevron"></span>
+        </label>
+      </header>
+      <main id="main-content">
+        <section id="assistant-page" class="page">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="heroLabel">COOPERATIVE KNOWLEDGE HUB</span></div>
+              <h1 data-i18n="heroTitle">Your cooperative,<br>understood.</h1>
+              <p data-i18n="heroDesc">Clear guidance on laws, schemes and member services, in your language.</p>
+            </div>
+            <svg class="landscape" viewBox="0 0 500 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#477a67"/><stop offset="1" stop-color="#94ad77"/></linearGradient>
+                <linearGradient id="fade"><stop stop-color="#214d3e"/><stop offset=".28" stop-color="#214d3e" stop-opacity="0"/></linearGradient>
+                <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#fff" opacity=".18"/></pattern>
+              </defs>
+              <rect width="500" height="260" fill="url(#sky)"/>
+              <circle cx="372" cy="55" r="32" fill="#e6c578"/>
+              <circle cx="372" cy="55" r="39" fill="none" stroke="#e6c578" opacity=".35"/>
+              <path d="M125 96 Q190 41 267 94 T420 79 Q460 58 500 72 V190 H100Z" fill="#688d70"/>
+              <path d="M84 132 Q171 67 255 113 Q337 154 425 101 Q464 86 500 93 V192 H80Z" fill="#537e62"/>
+              <path d="M0 156 Q115 112 220 143 Q336 107 500 136 V260 H0Z" fill="#86a35d"/>
+              <path d="M0 198 Q137 133 285 164 Q400 141 500 155 V260 H0Z" fill="#a5ad65"/>
+              <path d="M0 226 Q151 151 300 174 Q415 161 500 171 V260 H0Z" fill="#c2ad65"/>
+              <g fill="none" stroke="#718653" stroke-width="3" opacity=".85">
+                <path d="M0 254 Q145 171 300 175"/><path d="M42 260 Q177 183 325 179"/>
+                <path d="M100 260 Q210 190 352 182"/><path d="M163 260 Q255 196 380 184"/>
+                <path d="M229 260 Q307 200 410 188"/><path d="M304 260 Q365 211 446 192"/>
+                <path d="M385 260 Q425 220 486 198"/><path d="M459 260 Q478 232 510 215"/>
+              </g>
+              <g transform="translate(240 94)">
+                <path d="M-10 40 42 15 94 40Z" fill="#6d5140"/>
+                <path d="M-5 38 42 19 89 38Z" fill="#bd895a"/>
+                <path d="M1 39 H84 V75 H1Z" fill="#e8d6a1"/>
+                <path d="M1 39 H84 V45 H1Z" fill="#d6b881"/>
+                <path d="M34 75 V51 Q42 45 50 51 V75Z" fill="#705a42"/>
+                <g fill="#71816a"><rect x="8" y="49" width="15" height="13" rx="1"/><rect x="61" y="49" width="15" height="13" rx="1"/></g>
+                <g stroke="#e8d6a1" stroke-width="1.5"><path d="M15 49v13m-7-7h15m45-6v13m-7-7h15"/></g>
+                <path d="M-4 75 H90" stroke="#786947" stroke-width="3"/>
+              </g>
+              <g fill="#365f48"><path d="M207 149v-21h4v21z"/><ellipse cx="209" cy="121" rx="12" ry="20"/><path d="M352 152v-17h4v17z"/><ellipse cx="354" cy="128" rx="10" ry="16"/><path d="M448 139v-20h4v20z"/><ellipse cx="450" cy="112" rx="12" ry="19"/></g>
+              <g fill="none" stroke="#d8d6a1" stroke-width="2" stroke-linecap="round"><path d="M297 51q5-5 10 0 5-5 10 0"/><path d="M321 40q4-4 8 0 4-4 8 0"/></g>
+              <rect width="500" height="260" fill="url(#grain)"/><rect width="500" height="260" fill="url(#fade)"/>
+            </svg>
+          </div>
+          <div class="assistant-grid">
+            <section class="chat-card" aria-label="Conversation">
+              <div class="card-header">
+                <div class="header-icon" data-icon="spark"></div>
+                <div class="header-text"><h2 data-i18n="chatTitle">Ask the assistant</h2><p data-i18n="chatSub">Guidance grounded in official resources</p></div>
+                <span class="live-pill"><i></i><span data-i18n="ready">Ready</span></span>
+                <button type="button" id="new-chat" class="new-chat" hidden><span data-i18n="newChat">New chat</span></button>
+              </div>
+              <p id="ai-notice" class="ai-notice" hidden></p>
+              <div id="messages" class="messages" aria-live="polite"></div>
+              <form id="chat-form" class="composer">
+                <div class="input-wrap">
+                  <textarea id="question" rows="2" maxlength="1500" data-placeholder="inputHint" placeholder="Ask a question about your cooperative…" aria-label="Your question"></textarea>
+                  <div class="composer-actions">
+                    <button type="button" id="mic" class="mic-button" title="Voice input" aria-label="Voice input"><span data-icon="mic"></span></button>
+                    <span class="voice-label" data-i18n="voiceInput">Voice input</span>
+                    <button type="submit" id="send" class="send-button"><span data-i18n="send">Send</span><span data-icon="arrow"></span></button>
+                  </div>
+                </div>
+                <p class="disclaimer"><span data-icon="info"></span><span data-i18n="disclaimer">General information. Verify important decisions with the relevant authority.</span></p>
+              </form>
+            </section>
+            <aside class="explore-panel">
+              <div class="section-heading"><div><div class="small-label" data-i18n="quickAccess">QUICK ACCESS</div><h2 data-i18n="explore">Explore topics</h2></div></div>
+              <div id="quick-topics" class="quick-topics"></div>
+              <button class="text-link" id="all-topics"><span data-i18n="viewLibrary">View knowledge library</span><span data-icon="arrow"></span></button>
+            </aside>
+          </div>
+        </section>
+        <section id="library-page" class="page secondary" hidden></section>
+        <section id="grievance-page" class="page secondary" hidden></section>
+        <section id="guide-page" class="page secondary" hidden></section>
+      </main>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

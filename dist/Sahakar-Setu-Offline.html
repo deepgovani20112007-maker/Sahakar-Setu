@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183b31">
+  <title>Sahakar Setu | Cooperative assistant</title>
+  <style>
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #25362e;
+  background: #f5f5ef;
+  font-synthesis: none;
+  --forest: #183b31;
+  --deep: #142f27;
+  --green: #28664e;
+  --muted: #69766d;
+  --line: #dce2d8;
+  --paper: #fffefa;
+  --lime: #d7e59a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, select, textarea, input { font: inherit; }
+button, select { cursor: pointer; }
+button { color: inherit; }
+button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #a5c568; outline-offset: 3px; }
+button:disabled { cursor: wait; opacity: .6; }
+[hidden] { display: none !important; }
+svg { display: block; }
+.icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.app-shell { min-height: 100vh; display: flex; }
+.sidebar { width: 238px; flex: none; background: var(--deep); color: #ecf1e5; display: flex; flex-direction: column; padding: 31px 19px 22px; position: sticky; top: 0; height: 100vh; }
+.brand { display: flex; align-items: center; gap: 11px; padding: 0 3px 39px; }
+.brand-mark { width: 43px; height: 43px; color: #d6e59c; border: 1px solid #698362; background: #264538; border-radius: 13px; display: grid; place-items: center; flex: none; }
+.brand-mark svg { width: 36px; height: 36px; }
+.brand strong { display: block; font-size: 20px; letter-spacing: -.9px; line-height: 1.2; }
+.brand span { display: block; font-size: 11px; color: #b6c8b5; margin-top: 3px; }
+.nav-label, .small-label, .eyebrow { font-weight: 700; font-size: 10px; letter-spacing: 1.65px; }
+.nav-label { color: #92aa97; padding: 0 12px 13px; }
+#navigation { display: grid; gap: 5px; }
+.nav-item { width: 100%; display: flex; align-items: center; gap: 12px; border: 0; background: transparent; color: #c4d2c5; border-radius: 9px; padding: 13px 12px; text-align: left; font-size: 14px; font-weight: 550; }
+.nav-item .icon { width: 19px; height: 19px; }
+.nav-item:hover { background: #244438; color: #fff; }
+.nav-item.active { color: #f1f6df; background: #315442; box-shadow: inset 3px 0 #d6e59c; }
+.sidebar-bottom { margin-top: auto; }
+.field-note { display: flex; gap: 10px; border: 1px solid #41614c; border-radius: 13px; padding: 14px 11px; background: #203d30; }
+.note-icon { color: var(--lime); padding-top: 1px; }
+.field-note strong { font-size: 13px; }
+.field-note p { font-size: 11px; color: #b5c7b3; line-height: 1.5; margin: 4px 0 0; }
+.sidebar-foot { border-top: 1px solid #355243; margin-top: 19px; padding: 18px 3px 0; display: flex; align-items: center; gap: 9px; color: #9cb2a1; font-size: 10px; }
+.tiny-mark { font-weight: 700; color: #dce7c9; border: 1px solid #52705a; border-radius: 50%; width: 25px; height: 25px; display: grid; place-items: center; }
+.main-area { flex: 1; min-width: 0; }
+.topbar { height: 72px; padding: 0 36px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: #fafaf5; }
+.breadcrumb { display: flex; gap: 12px; align-items: center; font-size: 14px; color: var(--muted); }
+.breadcrumb strong { color: #293c31; font-weight: 650; }
+.crumb-divider { color: #a2aea0; }
+.language-control { display: flex; align-items: center; gap: 8px; border: 1px solid #d7ded2; border-radius: 9px; background: var(--paper); padding: 8px 10px; color: #42614c; }
+.language-control .icon { width: 17px; height: 17px; }
+.language-control select { appearance: none; border: 0; background: transparent; color: #304536; font-size: 13px; font-weight: 600; padding: 2px 1px; }
+.language-control .chevron .icon { width: 14px; height: 14px; pointer-events: none; }
+#main-content { max-width: 1500px; margin: 0 auto; padding: 30px 36px 42px; }
+.hero { min-height: 230px; border-radius: 18px; overflow: hidden; background: #214d3e; color: #fffef3; position: relative; display: flex; align-items: center; isolation: isolate; }
+.hero-copy { position: relative; z-index: 1; width: 61%; padding: 28px 32px; }
+.eyebrow { color: #d4e6a3; display: flex; align-items: center; gap: 9px; font-size: 10px; letter-spacing: 1.7px; }
+.eyebrow-line { height: 2px; width: 21px; background: #d4e6a3; }
+.hero h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(36px, 3.5vw, 60px); letter-spacing: -1.8px; line-height: 1.01; margin: 13px 0 10px; white-space: pre-line; }
+.hero p { margin: 0; color: #d9e6d6; font-size: 14px; line-height: 1.5; max-width: 380px; }
+.landscape { position: absolute; right: 0; top: 0; width: 48%; height: 100%; z-index: 0; }
+.assistant-grid { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 21px; margin-top: 23px; align-items: start; }
+.chat-card, .explore-panel, .surface { border: 1px solid var(--line); background: var(--paper); border-radius: 16px; box-shadow: 0 2px 5px #23372508; }
+.chat-card { overflow: hidden; min-width: 0; }
+.card-header { display: flex; align-items: center; gap: 12px; padding: 19px 21px; border-bottom: 1px solid #e4e8df; }
+.header-icon { background: #e6efdc; color: #326446; width: 41px; height: 41px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+.header-icon .icon { width: 23px; height: 23px; }
+h2, h3, p { overflow-wrap: anywhere; }
+.header-text h2, .section-heading h2 { font-size: 19px; letter-spacing: -.6px; margin: 0; line-height: 1.25; }
+.header-text p { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
+.live-pill { display: inline-flex; align-items: center; gap: 6px; background: #edf4e6; color: #45664a; font-size: 11px; font-weight: 650; border-radius: 20px; padding: 6px 9px; margin-left: auto; white-space: nowrap; }
+.live-pill i { width: 7px; height: 7px; border-radius: 50%; background: #66974a; }
+.new-chat { border: 1px solid #d5dfd0; background: #f6f8ef; color: #45634a; border-radius: 8px; font-size: 11px; padding: 6px 8px; }
+.ai-notice { background: #f5efd9; color: #66532c; font-size: 12px; line-height: 1.5; padding: 9px 20px; margin: 0; }
+.messages { padding: 22px 21px 17px; min-height: 225px; max-height: 480px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+.message { display: flex; align-items: flex-start; gap: 10px; }
+.avatar { flex: none; width: 30px; height: 30px; border-radius: 10px; background: #dce9d1; color: #316044; display: grid; place-items: center; }
+.avatar .icon { width: 17px; height: 17px; }
+.bubble { min-width: 0; max-width: 100%; }
+.message-meta { font-size: 11px; font-weight: 700; color: #54715b; margin: 1px 0 6px; }
+.bubble-text { margin: 0; font-size: 14px; line-height: 1.65; color: #344439; white-space: pre-wrap; }
+.message.user { justify-content: flex-end; }
+.message.user .bubble { background: #edf2e5; padding: 11px 14px; border-radius: 13px 13px 3px 13px; max-width: 88%; }
+.suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0 0 40px; }
+.chip { background: #f7f8ef; border: 1px solid #d8e2cd; border-radius: 18px; color: #426149; padding: 7px 11px; font-size: 12px; line-height: 1.3; text-align: left; }
+.chip:hover, .topic-button:hover { background: #eaf2df; border-color: #aabd98; }
+.source-links { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 6px; }
+.source-links a { font-size: 11px; color: #386347; background: #f0f4e9; border-radius: 6px; padding: 5px 7px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.source-links .icon { width: 12px; height: 12px; }
+.composer { padding: 0 21px 17px; }
+.input-wrap { border: 1px solid #cdd8c9; background: #fbfcf7; border-radius: 12px; padding: 11px 12px 9px; }
+.input-wrap:focus-within { border-color: #6e9775; }
+textarea { resize: vertical; width: 100%; min-height: 49px; border: 0; outline: none !important; color: #273b2d; background: transparent; font-size: 14px; line-height: 1.5; }
+textarea::placeholder { color: #7c887c; }
+.composer-actions { display: flex; align-items: center; gap: 7px; }
+.mic-button { width: 32px; height: 32px; border: 1px solid #d7e0d0; border-radius: 9px; background: #f0f4e8; color: #4d6951; display: grid; place-items: center; }
+.mic-button .icon, .send-button .icon { width: 16px; height: 16px; }
+.mic-button.listening { background: #f6d9c8; color: #823f24; }
+.voice-label { color: #6b796c; font-size: 11px; }
+.send-button { margin-left: auto; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 9px; background: var(--forest); color: white; font-size: 13px; font-weight: 650; padding: 9px 13px; }
+.send-button:hover, .primary-button:hover { background: #2a5944; }
+.disclaimer { display: flex; align-items: flex-start; gap: 6px; margin: 11px 1px 0; font-size: 11px; color: #748073; line-height: 1.45; }
+.disclaimer .icon { width: 14px; height: 14px; }
+.explore-panel { padding: 20px 17px 16px; }
+.small-label { color: #6b8169; font-size: 9px; letter-spacing: 1.5px; margin-bottom: 5px; }
+.quick-topics { display: grid; gap: 9px; margin-top: 16px; }
+.topic-button { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; border: 1px solid #e0e5da; border-radius: 11px; background: #fafbf5; padding: 11px 9px; }
+.topic-icon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; color: #486b4a; background: #e7eedb; }
+.topic-icon .icon { width: 19px; height: 19px; }
+.topic-button:nth-child(2) .topic-icon { background: #f1e8cf; color: #806b37; }
+.topic-button:nth-child(3) .topic-icon { background: #e2ede5; color: #426b54; }
+.topic-button:nth-child(4) .topic-icon { background: #e9e7d5; color: #6d6842; }
+.topic-copy { flex: 1; min-width: 0; }
+.topic-copy strong { display: block; font-size: 13px; letter-spacing: -.2px; }
+.topic-copy small { display: block; font-size: 11px; color: #6c796c; margin-top: 3px; line-height: 1.35; }
+.topic-button > .icon { color: #8c9c88; width: 14px; height: 14px; }
+.text-link { border: 0; padding: 0; background: transparent; color: #366343; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; margin-top: 17px; }
+.text-link .icon { width: 15px; height: 15px; }
+.secondary { max-width: 960px; margin: 0 auto; }
+.page-heading { margin: 5px 0 22px; }
+.page-heading h1 { font: 500 clamp(30px, 3vw, 43px)/1.15 Georgia, serif; letter-spacing: -1px; margin: 5px 0 8px; }
+.page-heading p { color: var(--muted); margin: 0; line-height: 1.55; }
+.library-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.library-card { padding: 20px; }
+.library-card h2 { font-size: 19px; margin: 12px 0 7px; }
+.library-card p, .surface p, .surface li { font-size: 14px; line-height: 1.65; color: #536455; }
+.library-card .topic-icon { width: 39px; height: 39px; }
+.surface { padding: 22px; }
+.surface h2 { font-size: 20px; margin: 0 0 10px; }
+.form-grid { display: grid; gap: 15px; }
+.form-grid label { font-size: 13px; font-weight: 650; display: grid; gap: 6px; }
+.form-grid input, .form-grid select, .form-grid textarea { border: 1px solid #cdd8c9; border-radius: 9px; padding: 10px; background: #fbfcf7; color: #293c2e; width: 100%; }
+.primary-button { border: 0; border-radius: 9px; background: var(--forest); color: white; padding: 11px 15px; font-weight: 650; font-size: 14px; width: fit-content; }
+.secondary-stack { display: grid; gap: 15px; }
+.toast { position: fixed; bottom: 20px; right: 20px; max-width: min(420px, 90vw); padding: 12px 16px; color: white; background: var(--forest); border-radius: 10px; box-shadow: 0 4px 16px #0002; font-size: 13px; z-index: 5; }
+@media (min-width: 1500px) { .assistant-grid { grid-template-columns: minmax(0, 1fr) 330px; } }
+@media (max-width: 1150px) {
+  .sidebar { width: 205px; padding-left: 13px; padding-right: 13px; }
+  #main-content { padding: 24px; }
+  .topbar { padding: 0 24px; }
+  .assistant-grid { grid-template-columns: minmax(0, 1fr) 245px; gap: 14px; }
+  .explore-panel { padding: 17px 12px; }
+  .hero-copy { padding: 26px; }
+}
+@media (max-width: 900px) {
+  .assistant-grid { grid-template-columns: minmax(0, 1fr); }
+  .quick-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-copy { width: 70%; }
+  .landscape { width: 43%; }
+}
+@media (max-width: 680px) {
+  .app-shell { display: block; }
+  .sidebar { position: static; width: 100%; height: auto; padding: 12px 14px 8px; }
+  .brand { padding: 0 0 10px; }
+  .brand-mark { width: 36px; height: 36px; border-radius: 10px; }
+  .brand-mark svg { width: 30px; height: 30px; }
+  .brand strong { font-size: 17px; }
+  .brand span { font-size: 10px; }
+  .nav-label, .sidebar-bottom { display: none; }
+  #navigation { display: flex; gap: 4px; overflow-x: auto; }
+  .nav-item { width: auto; flex: none; padding: 9px; font-size: 11px; gap: 5px; }
+  .nav-item .icon { width: 15px; height: 15px; }
+  .nav-item.active { box-shadow: inset 0 -2px var(--lime); }
+  .topbar { height: 52px; padding: 0 15px; }
+  .breadcrumb { font-size: 12px; gap: 7px; }
+  .language-control { padding: 5px 7px; }
+  #main-content { padding: 15px 13px 25px; }
+  .hero { min-height: 180px; border-radius: 13px; }
+  .hero-copy { width: 77%; padding: 18px 15px; }
+  .hero h1 { font-size: clamp(28px, 7vw, 40px); letter-spacing: -1px; margin: 10px 0 7px; }
+  .hero p { font-size: 12px; }
+  .eyebrow { font-size: 8px; letter-spacing: .9px; gap: 5px; }
+  .eyebrow-line { width: 12px; }
+  .landscape { width: 40%; }
+  .assistant-grid { margin-top: 14px; }
+  .card-header { padding: 14px; gap: 8px; }
+  .header-text h2, .section-heading h2 { font-size: 17px; }
+  .header-text p { font-size: 11px; }
+  .messages { padding: 16px 13px; min-height: 170px; }
+  .composer { padding: 0 13px 13px; }
+  .quick-topics, .library-grid { grid-template-columns: 1fr; }
+  .suggestions { margin-left: 0; }
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M8 35c7-7 13-10 20-12M9 39c9-7 18-10 30-12M18 40c7-5 14-7 22-9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M25 24c-2-9 2-15 13-18 1 10-4 16-13 18Z" fill="currentColor"/><path d="M22 23c-8 0-13-5-14-13 9 0 14 5 14 13Z" fill="currentColor" opacity=".75"/></svg>
+        </div>
+        <div><strong>Sahakar Setu</strong><span data-i18n="brandSub">Cooperative assistant</span></div>
+      </div>
+      <div class="nav-label" data-i18n="workspace">WORKSPACE</div>
+      <nav id="navigation" aria-label="Workspace navigation"></nav>
+      <div class="sidebar-bottom">
+        <div class="field-note">
+          <div class="note-icon" data-icon="radio"></div>
+          <div><strong data-i18n="fieldReady">Field-ready access</strong><p data-i18n="fieldSub">Web, mobile & voice support</p></div>
+        </div>
+        <div class="sidebar-foot"><span class="tiny-mark">SS</span><span data-i18n="initiative">Cooperative knowledge hub</span></div>
+      </div>
+    </aside>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span data-i18n="workspaceTitle">Workspace</span><span class="crumb-divider">/</span><strong id="current-page">Assistant</strong></div>
+        <label class="language-control"><span data-icon="globe"></span><span class="sr-only" data-i18n="language">Language</span>
+          <select id="language" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option></select>
+          <span class="chevron" data-icon="chevron"></span>
+        </label>
+      </header>
+      <main id="main-content">
+        <section id="assistant-page" class="page">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="heroLabel">COOPERATIVE KNOWLEDGE HUB</span></div>
+              <h1 data-i18n="heroTitle">Your cooperative,<br>understood.</h1>
+              <p data-i18n="heroDesc">Clear guidance on laws, schemes and member services, in your language.</p>
+            </div>
+            <svg class="landscape" viewBox="0 0 500 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#477a67"/><stop offset="1" stop-color="#94ad77"/></linearGradient>
+                <linearGradient id="fade"><stop stop-color="#214d3e"/><stop offset=".28" stop-color="#214d3e" stop-opacity="0"/></linearGradient>
+                <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#fff" opacity=".18"/></pattern>
+              </defs>
+              <rect width="500" height="260" fill="url(#sky)"/>
+              <circle cx="372" cy="55" r="32" fill="#e6c578"/>
+              <circle cx="372" cy="55" r="39" fill="none" stroke="#e6c578" opacity=".35"/>
+              <path d="M125 96 Q190 41 267 94 T420 79 Q460 58 500 72 V190 H100Z" fill="#688d70"/>
+              <path d="M84 132 Q171 67 255 113 Q337 154 425 101 Q464 86 500 93 V192 H80Z" fill="#537e62"/>
+              <path d="M0 156 Q115 112 220 143 Q336 107 500 136 V260 H0Z" fill="#86a35d"/>
+              <path d="M0 198 Q137 133 285 164 Q400 141 500 155 V260 H0Z" fill="#a5ad65"/>
+              <path d="M0 226 Q151 151 300 174 Q415 161 500 171 V260 H0Z" fill="#c2ad65"/>
+              <g fill="none" stroke="#718653" stroke-width="3" opacity=".85">
+                <path d="M0 254 Q145 171 300 175"/><path d="M42 260 Q177 183 325 179"/>
+                <path d="M100 260 Q210 190 352 182"/><path d="M163 260 Q255 196 380 184"/>
+                <path d="M229 260 Q307 200 410 188"/><path d="M304 260 Q365 211 446 192"/>
+                <path d="M385 260 Q425 220 486 198"/><path d="M459 260 Q478 232 510 215"/>
+              </g>
+              <g transform="translate(240 94)">
+                <path d="M-10 40 42 15 94 40Z" fill="#6d5140"/>
+                <path d="M-5 38 42 19 89 38Z" fill="#bd895a"/>
+                <path d="M1 39 H84 V75 H1Z" fill="#e8d6a1"/>
+                <path d="M1 39 H84 V45 H1Z" fill="#d6b881"/>
+                <path d="M34 75 V51 Q42 45 50 51 V75Z" fill="#705a42"/>
+                <g fill="#71816a"><rect x="8" y="49" width="15" height="13" rx="1"/><rect x="61" y="49" width="15" height="13" rx="1"/></g>
+                <g stroke="#e8d6a1" stroke-width="1.5"><path d="M15 49v13m-7-7h15m45-6v13m-7-7h15"/></g>
+                <path d="M-4 75 H90" stroke="#786947" stroke-width="3"/>
+              </g>
+              <g fill="#365f48"><path d="M207 149v-21h4v21z"/><ellipse cx="209" cy="121" rx="12" ry="20"/><path d="M352 152v-17h4v17z"/><ellipse cx="354" cy="128" rx="10" ry="16"/><path d="M448 139v-20h4v20z"/><ellipse cx="450" cy="112" rx="12" ry="19"/></g>
+              <g fill="none" stroke="#d8d6a1" stroke-width="2" stroke-linecap="round"><path d="M297 51q5-5 10 0 5-5 10 0"/><path d="M321 40q4-4 8 0 4-4 8 0"/></g>
+              <rect width="500" height="260" fill="url(#grain)"/><rect width="500" height="260" fill="url(#fade)"/>
+            </svg>
+          </div>
+          <div class="assistant-grid">
+            <section class="chat-card" aria-label="Conversation">
+              <div class="card-header">
+                <div class="header-icon" data-icon="spark"></div>
+                <div class="header-text"><h2 data-i18n="chatTitle">Ask the assistant</h2><p data-i18n="chatSub">Guidance grounded in official resources</p></div>
+                <span class="live-pill"><i></i><span data-i18n="ready">Ready</span></span>
+                <button type="button" id="new-chat" class="new-chat" hidden><span data-i18n="newChat">New chat</span></button>
+              </div>
+              <p id="ai-notice" class="ai-notice" hidden></p>
+              <div id="messages" class="messages" aria-live="polite"></div>
+              <form id="chat-form" class="composer">
+                <div class="input-wrap">
+                  <textarea id="question" rows="2" maxlength="1500" data-placeholder="inputHint" placeholder="Ask a question about your cooperative…" aria-label="Your question"></textarea>
+                  <div class="composer-actions">
+                    <button type="button" id="mic" class="mic-button" title="Voice input" aria-label="Voice input"><span data-icon="mic"></span></button>
+                    <span class="voice-label" data-i18n="voiceInput">Voice input</span>
+                    <button type="submit" id="send" class="send-button"><span data-i18n="send">Send</span><span data-icon="arrow"></span></button>
+                  </div>
+                </div>
+                <p class="disclaimer"><span data-icon="info"></span><span data-i18n="disclaimer">General information. Verify important decisions with the relevant authority.</span></p>
+              </form>
+            </section>
+            <aside class="explore-panel">
+              <div class="section-heading"><div><div class="small-label" data-i18n="quickAccess">QUICK ACCESS</div><h2 data-i18n="explore">Explore topics</h2></div></div>
+              <div id="quick-topics" class="quick-topics"></div>
+              <button class="text-link" id="all-topics"><span data-i18n="viewLibrary">View knowledge library</span><span data-icon="arrow"></span></button>
+            </aside>
+          </div>
+        </section>
+        <section id="library-page" class="page secondary" hidden></section>
+        <section id="grievance-page" class="page secondary" hidden></section>
+        <section id="guide-page" class="page secondary" hidden></section>
+      </main>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module">
+window.SAHAKAR_OFFLINE = true;
+// Editorial summaries for educational use. Check the linked authority before acting.
+const sources = {
+  crcs: { name: "Ministry of Cooperation · Central Registrar", url: "https://cooperation.gov.in/index.php/en/crcs" },
+  mscs: { name: "Ministry of Cooperation · MSCS", url: "https://cooperation.gov.in/en/mscs" },
+  states: { name: "Ministry of Cooperation · State departments", url: "https://www.cooperation.gov.in/en/other-states-website-details" },
+  pacs: { name: "Ministry of Cooperation · About PACS", url: "https://cooperation.gov.in/en/about-primary-agriculture-cooperative-credit-societies-pacs" },
+  digital: { name: "Ministry of Cooperation · PACS computerisation", url: "https://cooperation.gov.in/index.php/en/computerization-pacs-1" },
+  crop: { name: "PMFBY · Official farmer portal", url: "https://pmfby.gov.in/claimProcess" },
+  rbi: { name: "RBI · Financial Awareness Messages", url: "https://www.rbi.org.in/financialeducation/fame.aspx" },
+  ombuds: { name: "Ministry of Cooperation · Ombudsman information", url: "https://cooperation.gov.in/sites/default/files/2026-06/USQ%20531%20English.pdf" },
+  schemes: { name: "Ministry of Cooperation · Programmes and schemes", url: "https://www.cooperation.gov.in/index.php/en/programmes-schemes" },
+  ncdc: { name: "Ministry of Cooperation · NCDC", url: "https://www.cooperation.gov.in/index.php/en/ncdc-0" },
+  pmkisan: { name: "PM-KISAN · Official portal", url: "https://www.pmkisan.gov.in/homenew.aspx" }
+};
+
+const topics = [
+  {
+    id: "law", icon: "scale", sources: ["crcs", "states", "mscs"],
+    tags: ["law", "laws", "legal", "act", "registration", "register", "cooperative law", "कानून", "अधिनियम", "पंजीकरण", "કાયદો", "કાયદા", "નોંધણી"],
+    en: { title: "Cooperative laws", short: "Understand the rules that govern a society.", answer: "A society operating within one state is generally governed by that state’s cooperative law. A society with objects extending across states may fall under the Multi-State Co-operative Societies Act, 2002, as amended. Check the registration certificate to identify the authority. For a state society, contact the state Registrar; for a multi-state society, consult the Central Registrar. The applicable rules and registered bye-laws also matter." },
+    hi: { title: "सहकारी कानून", short: "समिति पर लागू नियम समझें।", answer: "एक राज्य तक सीमित समिति पर सामान्यतः उस राज्य का सहकारी कानून लागू होता है। एक से अधिक राज्यों में उद्देश्यों वाली समिति पर संशोधित बहु-राज्य सहकारी समिति अधिनियम, 2002 लागू हो सकता है। पंजीकरण प्रमाणपत्र से प्राधिकरण पहचानें। राज्य की समिति के लिए राज्य रजिस्ट्रार और बहु-राज्य समिति के लिए केंद्रीय रजिस्ट्रार से संपर्क करें। पंजीकृत उपनियम भी देखें।" },
+    gu: { title: "સહકારી કાયદા", short: "મંડળીના લાગુ નિયમો સમજો.", answer: "એક રાજ્ય સુધી મર્યાદિત મંડળી પર સામાન્ય રીતે તે રાજ્યનો સહકારી કાયદો લાગુ પડે છે. એકથી વધુ રાજ્યોમાં ઉદ્દેશો ધરાવતી મંડળી પર સુધારેલ બહુ-રાજ્ય સહકારી મંડળીઓ અધિનિયમ, 2002 લાગુ પડી શકે છે. નોંધણી પ્રમાણપત્ર તપાસો. રાજ્યની મંડળી માટે રાજ્ય રજિસ્ટ્રાર અને બહુ-રાજ્ય મંડળી માટે કેન્દ્રીય રજિસ્ટ્રારનો સંપર્ક કરો. નોંધાયેલા પેટાનિયમો પણ તપાસો." }
+  },
+  {
+    id: "bylaws", icon: "book", sources: ["mscs", "pacs", "states"],
+    tags: ["bylaw", "bylaws", "bye-laws", "bye law", "meeting", "agm", "vote", "voting", "committee", "उपनियम", "बैठक", "मतदान", "પેટાનિયમ", "બેઠક", "મતદાન"],
+    en: { title: "Bye-laws & meetings", short: "Find the right rules for meetings and voting.", answer: "Start with your society’s registered bye-laws and the law that applies to it. For a meeting, check who can call it, notice requirements, quorum, voting eligibility and how minutes are recorded. Ask the secretary for the current registered copy and any amendments. Meeting rules vary by jurisdiction and society, so confirm the specific requirements before scheduling a vote." },
+    hi: { title: "उपनियम और बैठकें", short: "बैठक और मतदान के नियम जानें।", answer: "समिति के पंजीकृत उपनियम और लागू कानून देखें। बैठक बुलाने का अधिकार, सूचना अवधि, गणपूर्ति, मतदान पात्रता और कार्यवृत्त के नियम जाँचें। सचिव से नवीन पंजीकृत प्रति और संशोधन माँगें। नियम स्थान और समिति के अनुसार बदलते हैं। मतदान से पहले पुष्टि करें।" },
+    gu: { title: "પેટાનિયમો અને સભાઓ", short: "સભા અને મતદાનના નિયમો જાણો.", answer: "મંડળીના નોંધાયેલા પેટાનિયમો અને લાગુ કાયદો તપાસો. સભા કોણ બોલાવી શકે, નોટિસ, ગણપૂર્તિ, મતદાનની પાત્રતા અને કાર્યવાહીની નોંધના નિયમો જુઓ. સચિવ પાસેથી નવી નોંધાયેલી નકલ અને સુધારા માગો. નિયમો મંડળી અને અધિકારક્ષેત્ર પ્રમાણે બદલાય છે." }
+  },
+  {
+    id: "pacs", icon: "layers", sources: ["pacs", "digital"],
+    tags: ["pacs", "credit society", "cooperation ministry", "ministry", "computerisation", "computerization", "पैक्स", "सहकारिता मंत्रालय", "પેક્સ", "સહકાર મંત્રાલય"],
+    en: { title: "PACS & ministry schemes", short: "Explore primary agricultural credit societies.", answer: "PACS are local primary agricultural credit societies in India’s cooperative credit structure. The Ministry of Cooperation describes a computerisation project using common software to help participating PACS digitise operations. Services vary locally. Ask your PACS secretary which services are available and consult the Ministry’s PACS pages for scheme information." },
+    hi: { title: "पैक्स और मंत्रालय की योजनाएँ", short: "स्थानीय कृषि ऋण समितियों को समझें।", answer: "पैक्स भारत की सहकारी ऋण व्यवस्था में स्थानीय प्राथमिक कृषि ऋण समितियाँ हैं। सहकारिता मंत्रालय की कम्प्यूटरीकरण परियोजना साझा सॉफ्टवेयर से भाग लेने वाली समितियों के काम को डिजिटल बनाती है। स्थानीय सेवाएँ अलग हो सकती हैं। उपलब्ध सेवाओं के लिए पैक्स सचिव और मंत्रालय की वेबसाइट से जानकारी लें।" },
+    gu: { title: "પેક્સ અને મંત્રાલયની યોજનાઓ", short: "સ્થાનિક કૃષિ ધિરાણ મંડળીઓ જાણો.", answer: "પેક્સ ભારતની સહકારી ધિરાણ વ્યવસ્થામાં સ્થાનિક પ્રાથમિક કૃષિ ધિરાણ મંડળીઓ છે. સહકારિતા મંત્રાલયની કમ્પ્યુટરાઇઝેશન યોજના સામાન્ય સોફ્ટવેરથી ભાગ લેતી મંડળીઓનું કામ ડિજિટલ બનાવે છે. સ્થાનિક સેવાઓ બદલાય છે. ઉપલબ્ધ સેવાઓ માટે પેક્સ સચિવ અને મંત્રાલયની વેબસાઇટ તપાસો." }
+  },
+  {
+    id: "crop", icon: "sprout", sources: ["crop"],
+    tags: ["pmfby", "crop", "insurance", "fasal", "bima", "claim", "crop loss", "फसल", "बीमा", "दावा", "પાક", "વીમો", "દાવો"],
+    en: { title: "PMFBY crop insurance", short: "Find official crop insurance and claim guidance.", answer: "PMFBY is the Pradhan Mantri Fasal Bima Yojana. Check the official farmer portal for enrolment, application status and crop-loss reporting. Availability, notified crops, dates and conditions depend on the season and location. If a loss occurs, contact the insurer or official helpline promptly and ask what evidence and reporting time limits apply. The portal lists 14447 for queries. Coverage and payment are not guaranteed." },
+    hi: { title: "पीएमएफबीवाई फसल बीमा", short: "फसल बीमा और दावे की जानकारी लें।", answer: "पीएमएफबीवाई प्रधानमंत्री फसल बीमा योजना है। नामांकन, आवेदन की स्थिति और फसल नुकसान की सूचना के लिए आधिकारिक किसान पोर्टल देखें। अधिसूचित फसलें, तारीखें और शर्तें मौसम तथा स्थान पर निर्भर हैं। नुकसान होने पर तुरंत बीमाकर्ता या आधिकारिक हेल्पलाइन से समय सीमा और प्रमाण पूछें। पोर्टल पर पूछताछ के लिए 14447 दिया है। भुगतान की गारंटी नहीं है।" },
+    gu: { title: "PMFBY પાક વીમો", short: "પાક વીમા અને દાવાની માહિતી મેળવો.", answer: "PMFBY એટલે પ્રધાનમંત્રી ફસલ બીમા યોજના. નોંધણી, અરજીની સ્થિતિ અને પાક નુકસાનની જાણ માટે સત્તાવાર ખેડૂત પોર્ટલ જુઓ. જાહેર કરેલા પાક, તારીખો અને શરતો ઋતુ તથા સ્થાન પ્રમાણે બદલાય છે. નુકસાન થાય તો વીમાકર્તા અથવા સત્તાવાર હેલ્પલાઇનને તરત પૂછો કે પુરાવા અને સમયમર્યાદા શું છે. પોર્ટલ પર પૂછપરછ માટે 14447 આપેલ છે. ચુકવણીની ખાતરી નથી." }
+  },
+  {
+    id: "finance", icon: "wallet", sources: ["rbi"],
+    tags: ["finance", "financial", "budget", "saving", "savings", "loan", "interest", "borrow", "money", "bank", "वित्त", "बचत", "बजट", "ऋण", "कर्ज", "બચત", "બજેટ", "લોન", "વ્યાજ"],
+    en: { title: "Financial literacy", short: "Build a budget and compare borrowing costs.", answer: "List your expected income and essential expenses for the month or crop season. Set aside a buffer where possible and compare the plan with actual spending. Before borrowing, ask for the interest rate, total repayment, fees and schedule in writing. Compare terms with a regulated lender or qualified adviser. This is general education, not personalised financial advice." },
+    hi: { title: "वित्तीय साक्षरता", short: "बजट बनाएँ और ऋण की लागत समझें।", answer: "महीने या फसल के मौसम की अनुमानित आय और जरूरी खर्च लिखें। संभव हो तो आपात स्थिति के लिए कुछ बचत रखें और वास्तविक खर्च से तुलना करें। ऋण लेने से पहले ब्याज दर, कुल भुगतान, शुल्क और किस्तों का समय लिखित में पूछें। विनियमित ऋणदाता या योग्य सलाहकार से शर्तें समझें। यह सामान्य शिक्षा है।" },
+    gu: { title: "નાણાકીય સાક્ષરતા", short: "બજેટ બનાવો અને લોનનો ખર્ચ સમજો.", answer: "મહિના અથવા પાકની ઋતુની અપેક્ષિત આવક અને જરૂરી ખર્ચ લખો. શક્ય હોય તો આપત્તિ માટે બચત રાખો અને વાસ્તવિક ખર્ચ સાથે સરખાવો. લોન લેતા પહેલાં વ્યાજ દર, કુલ ચુકવણી, ફી અને હપ્તાનું સમયપત્રક લખિતમાં પૂછો. નિયંત્રિત ધિરાણકર્તા અથવા યોગ્ય સલાહકાર સાથે શરતો તપાસો. આ સામાન્ય શિક્ષણ છે." }
+  },
+  {
+    id: "grievance", icon: "message", sources: ["crcs", "states", "ombuds"],
+    tags: ["grievance", "complaint", "dispute", "ombudsman", "redressal", "शिकायत", "विवाद", "लोकपाल", "ફરિયાદ", "વિવાદ", "લોકપાલ"],
+    en: { title: "Grievance redressal", short: "Prepare a clear complaint and find the right office.", answer: "Write down what happened, relevant dates, the society’s response and the outcome you want. Keep copies of relevant records and first check the society’s grievance process. The route depends on the society’s registration. For a state society, consult the state Registrar. For a multi-state society, the Cooperative Ombudsman may handle certain member complaints. Check the current procedure with the Central Registrar. You can prepare a draft in the Grievance desk." },
+    hi: { title: "शिकायत निवारण", short: "शिकायत तैयार करें और सही कार्यालय खोजें।", answer: "घटना, तारीखें, समिति का जवाब और अपेक्षित समाधान लिखें। दस्तावेजों की प्रतियाँ रखें और पहले समिति की शिकायत प्रक्रिया देखें। राज्य की समिति के लिए राज्य रजिस्ट्रार से पूछें। बहु-राज्य समिति के सदस्यों की कुछ शिकायतें सहकारी लोकपाल देख सकते हैं। केंद्रीय रजिस्ट्रार से वर्तमान प्रक्रिया की पुष्टि करें। शिकायत डेस्क में मसौदा बना सकते हैं।" },
+    gu: { title: "ફરિયાદ નિવારણ", short: "ફરિયાદ તૈયાર કરો અને યોગ્ય કચેરી શોધો.", answer: "શું થયું, તારીખો, મંડળીનો જવાબ અને ઇચ્છિત ઉકેલ લખો. સંબંધિત નોંધોની નકલ રાખો અને પહેલાં મંડળીની ફરિયાદ પ્રક્રિયા તપાસો. રાજ્યની મંડળી માટે રાજ્ય રજિસ્ટ્રારને પૂછો. બહુ-રાજ્ય મંડળીના સભ્યોની કેટલીક ફરિયાદો સહકારી લોકપાલ જોઈ શકે છે. કેન્દ્રીય રજિસ્ટ્રાર પાસે હાલની પ્રક્રિયા તપાસો. ફરિયાદ ડેસ્કમાં મુસદ્દો બનાવી શકો છો." }
+  },
+  {
+    id: "membership", icon: "chat", sources: ["pacs", "states", "mscs"],
+    tags: ["membership", "member", "join", "services", "members", "सदस्यता", "सदस्य", "सेवा", "સભ્યપદ", "સભ્ય", "સેવા"],
+    en: { title: "Member services", short: "Find information about joining and using services.", answer: "To join a cooperative, ask its secretary for the registered bye-laws, application form, eligibility rules and any share contribution or fees. Ask which services are offered and how to request them. Requirements vary by society and applicable law. Keep a copy of your application and ask for an acknowledgement." },
+    hi: { title: "सदस्य सेवाएँ", short: "सदस्यता और सेवाओं की जानकारी लें।", answer: "सहकारी संस्था से जुड़ने के लिए सचिव से पंजीकृत उपनियम, आवेदन पत्र, पात्रता नियम और अंशदान या शुल्क पूछें। उपलब्ध सेवाओं और उन्हें लेने की प्रक्रिया की जानकारी लें। नियम समिति और कानून के अनुसार बदलते हैं। आवेदन की प्रति रखें और प्राप्ति माँगें।" },
+    gu: { title: "સભ્ય સેવાઓ", short: "સભ્યપદ અને સેવાઓ વિશે જાણો.", answer: "મંડળીમાં જોડાવા માટે સચિવ પાસે નોંધાયેલા પેટાનિયમો, અરજીપત્રક, પાત્રતા અને ફાળો કે ફી વિશે પૂછો. કઈ સેવાઓ મળે છે અને કેવી રીતે મેળવવી તે જાણો. નિયમો મંડળી અને કાયદા પ્રમાણે બદલાય છે. અરજીની નકલ રાખો અને પહોંચ માગો." }
+  },
+  {
+    id: "ncdc", icon: "layers", sources: ["ncdc", "schemes"],
+    tags: ["ncdc", "yuva sahakar", "nandini sahakar", "swayam shakti", "युवा सहकार", "एनसीडीसी", "એનસીડીસી", "યુવા સહકાર"],
+    en: { title: "Cooperative funding schemes", short: "Explore assistance through NCDC.", answer: "The National Cooperative Development Corporation supports cooperative development through programmes for activities such as processing, storage and marketing. Some schemes focus on newly formed or women-led cooperatives. Ask NCDC or your cooperative’s designated officer for current scheme guidelines, eligibility, application documents and financing terms. Assistance depends on assessment and is not guaranteed." },
+    hi: { title: "सहकारी वित्त सहायता योजनाएँ", short: "एनसीडीसी की सहायता जानें।", answer: "राष्ट्रीय सहकारी विकास निगम प्रसंस्करण, भंडारण और विपणन जैसी गतिविधियों के लिए सहकारी विकास में सहायता करता है। कुछ योजनाएँ नई या महिलाओं की सहकारी संस्थाओं पर केंद्रित हैं। वर्तमान दिशानिर्देश, पात्रता, दस्तावेज और वित्तीय शर्तें एनसीडीसी या संबंधित अधिकारी से पूछें। सहायता की गारंटी नहीं है।" },
+    gu: { title: "સહકારી નાણાકીય યોજનાઓ", short: "NCDCની સહાય જાણો.", answer: "રાષ્ટ્રીય સહકારી વિકાસ નિગમ પ્રક્રિયા, સંગ્રહ અને માર્કેટિંગ જેવી પ્રવૃત્તિઓ માટે સહકારી વિકાસમાં મદદ કરે છે. કેટલીક યોજનાઓ નવી અથવા મહિલા સહકારી મંડળીઓ માટે છે. હાલના નિયમો, પાત્રતા, દસ્તાવેજો અને નાણાકીય શરતો NCDC અથવા સંબંધિત અધિકારી પાસે પૂછો. સહાયની ખાતરી નથી." }
+  },
+  {
+    id: "pmkisan", icon: "sprout", sources: ["pmkisan"],
+    tags: ["pmkisan", "pm-kisan", "pm kisan", "kisan samman", "किसान सम्मान", "पीएम किसान", "કિસાન સન્માન", "પીએમ કિસાન"],
+    en: { title: "PM-KISAN support", short: "Find official income-support information.", answer: "PM-KISAN provides income support to eligible landholding farmer families, subject to exclusions and verification. The official portal provides registration, status and help options. Check the current eligibility rules with the local agriculture office. A cooperative can help you locate the official process, but cannot promise approval." },
+    hi: { title: "पीएम-किसान सहायता", short: "आय सहायता की आधिकारिक जानकारी।", answer: "पीएम-किसान पात्र भूमि धारक किसान परिवारों को अपवर्जन और सत्यापन के अधीन आय सहायता देता है। आधिकारिक पोर्टल पर पंजीकरण, स्थिति और मदद के विकल्प हैं। स्थानीय कृषि कार्यालय से वर्तमान पात्रता जाँचें। स्वीकृति की गारंटी नहीं है।" },
+    gu: { title: "PM-KISAN સહાય", short: "આવક સહાયની સત્તાવાર માહિતી.", answer: "PM-KISAN પાત્ર જમીનધારક ખેડૂત પરિવારોને બાકાત શ્રેણીઓ અને ચકાસણીને આધીન આવક સહાય આપે છે. સત્તાવાર પોર્ટલ પર નોંધણી, સ્થિતિ અને મદદના વિકલ્પો છે. હાલની પાત્રતા સ્થાનિક કૃષિ કચેરીમાં તપાસો. મંજૂરીની ખાતરી નથી." }
+  }
+];
+
+
+function retrieve(question, explicitTopic) {
+  if (explicitTopic) {
+    const selected = topics.find(t => t.id === explicitTopic);
+    if (selected) return selected;
+  }
+  const q = question.toLowerCase().normalize("NFC");
+  const words = q.match(/[\p{L}\p{M}\p{N}]+/gu) || [];
+  const ranked = topics.map(topic => {
+    let score = 0;
+    for (const tag of topic.tags) {
+      const term = tag.toLowerCase();
+      const match = /^[a-z]+$/.test(term)
+        ? words.some(w => w === term || (term.length > 3 && w === term + "s"))
+        : q.includes(term);
+      if (match) score += term.includes(" ") ? 4 : 2;
+    }
+    return { topic, score };
+  }).sort((a, b) => b.score - a.score);
+  return ranked[0].score ? ranked[0].topic : null;
+}
+
+const fallback = {
+  en: "I can help with cooperative laws, bye-laws, PACS, PMFBY, financial literacy or grievances. Please choose a topic or tell me which of these you need help with. For a legal question, include your state and whether the society is state or multi-state. Avoid sharing personal identifiers.",
+  hi: "मैं सहकारी कानून, उपनियम, पैक्स, पीएमएफबीवाई, वित्तीय साक्षरता या शिकायत में मदद कर सकता हूँ। कृपया विषय चुनें। कानूनी प्रश्न के लिए राज्य और समिति का प्रकार बताएँ। निजी पहचान साझा न करें।",
+  gu: "હું સહકારી કાયદા, પેટાનિયમો, પેક્સ, PMFBY, નાણાકીય સાક્ષરતા અથવા ફરિયાદમાં મદદ કરી શકું છું. કૃપા કરીને વિષય પસંદ કરો. કાનૂની પ્રશ્ન માટે રાજ્ય અને મંડળીનો પ્રકાર જણાવો. વ્યક્તિગત ઓળખની માહિતી આપશો નહીં."
+};
+
+function localAnswer(question, lang = "en", topicId = null) {
+  if (!["en", "hi", "gu"].includes(lang)) lang = "en";
+  const topic = retrieve(question, topicId);
+  if (!topic) return { text: fallback[lang], sources: [], topic: null, mode: "guide" };
+  return { text: topic[lang].answer, sources: topic.sources.map(id => sources[id]), topic: topic.id, mode: "guide" };
+}
+
+
+const paths = {
+  chat: '<path d="M20 11.5a8 8 0 0 1-8 8H5l1.5-4A8 8 0 1 1 20 11.5Z"/>',
+  book: '<path d="M3 5.5c3-1.5 6-1.5 9 1v13c-3-2.5-6-2.5-9-1zM21 5.5c-3-1.5-6-1.5-9 1v13c3-2.5 6-2.5 9-1z"/>',
+  message: '<path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"/>',
+  wallet: '<path d="M4 7h15a2 2 0 0 1 2 2v9H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h12v2M21 11h-5a2 2 0 0 0 0 4h5"/>',
+  scale: '<path d="M12 3v17M6 21h12M4 7h16M6 7l-3 7h6zM18 7l-3 7h6z"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+  sprout: '<path d="M12 21v-8M12 15C5 15 3 11 3 5c6 0 10 3 9 10ZM12 12c0-6 4-9 9-9 0 6-3 10-9 10"/>',
+  spark: '<path d="m12 3 1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18z"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  right: '<path d="m9 6 6 6-6 6"/>',
+  arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+  mic: '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4m-4 0h8"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
+  radio: '<circle cx="12" cy="12" r="2"/><path d="M8 8a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>',
+  external: '<path d="M13 5h6v6m0-6-9 9M9 5H5v14h14v-4"/>',
+  volume: '<path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/>'
+};
+const icon = name => '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + (paths[name] || "") + '</svg>';
+const $ = id => document.getElementById(id);
+const labels = {
+  en: {
+    brandSub:"Cooperative assistant", workspace:"WORKSPACE", fieldReady:"Field-ready access", fieldSub:"Web, mobile & voice support", initiative:"Cooperative knowledge hub", workspaceTitle:"Workspace", language:"Language",
+    heroLabel:"COOPERATIVE KNOWLEDGE HUB", heroTitle:"Your cooperative,\nunderstood.", heroDesc:"Clear guidance on laws, schemes and member services, in your language.",
+    chatTitle:"Ask the assistant", chatSub:"Guidance grounded in official resources", ready:"Ready", inputHint:"Ask a question about your cooperative…", voiceInput:"Voice input", send:"Send",
+    disclaimer:"General information. Verify important decisions with the relevant authority.", quickAccess:"QUICK ACCESS", explore:"Explore topics", viewLibrary:"View knowledge library",
+    nav:["Assistant","Knowledge library","Grievance desk","Field guide"], welcome:"Welcome to Sahakar Setu", greeting:"Namaste! I can help you understand cooperative rules, government schemes and member services. What would you like to know?",
+    chips:["Which law applies to my society?","How does crop insurance work?","How do I file a complaint?"],
+    assistant:"Sahakar Setu", sources:"Official sources", listen:"Read aloud", you:"You", ask:"Ask about this topic", open:"Open guide",
+    libraryIntro:"Browse the local knowledge base and open a topic for guidance and official references.",
+    grievanceIntro:"Prepare a private draft for your society or the appropriate authority. Nothing is submitted from this page.",
+    draftTitle:"Complaint draft", jurisdiction:"Society type", choose:"Select a type", state:"State or region", stateHint:"For example, Gujarat", issue:"What happened?", issueHint:"Describe the issue and relevant dates without personal identifiers.", outcome:"Requested resolution", outcomeHint:"What would you like the society to do?", download:"Download draft", draftNote:"Review the applicable procedure before submitting your draft. Avoid including sensitive identifiers here.", stateSoc:"State cooperative", multiSoc:"Multi-state cooperative", unsure:"Not sure",
+    guideIntro:"Practical information for members and field facilitators.", budgetTitle:"Seasonal budget calculator", income:"Expected income (₹)", expenses:"Expected expenses (₹)", balance:"Estimated balance", budgetNote:"An estimate for planning only. Include all expected costs and consider an emergency buffer.",
+    hardwareTitle:"Field setup", hardwareText:"Use a phone, tablet or computer with a modern browser. A microphone and speaker or headset support voice. For a shared kiosk, clear the conversation and downloaded drafts between users.",
+    voiceTitle:"Voice availability", voiceText:"Speech recognition and read-aloud depend on browser and installed voices. Some browsers send speech to an online service. Text input works without microphone access.",
+    voiceConfirm:"Voice recognition may send audio to your browser’s speech service. Continue?", voiceUnavailable:"Voice input is unavailable in this browser. Please type your question.", voiceError:"Voice input could not start. You can type your question.", listening:"Listening…",
+    requestError:"Could not reach the assistant. Please try again.", draftSaved:"Draft downloaded.", noSpeech:"Read aloud is unavailable in this browser.", draftHeading:"Cooperative grievance draft", date:"Prepared", type:"Society type", region:"State or region", details:"Issue", resolution:"Requested resolution", draftMissing:"Complete the required fields first."
+  },
+  hi: {
+    brandSub:"सहकारी सहायक", workspace:"कार्य क्षेत्र", fieldReady:"मैदानी उपयोग", fieldSub:"वेब, मोबाइल और आवाज़", initiative:"सहकारी ज्ञान केंद्र", workspaceTitle:"कार्य क्षेत्र", language:"भाषा",
+    heroLabel:"सहकारी ज्ञान केंद्र", heroTitle:"अपनी सहकारी संस्था\nको समझें।", heroDesc:"कानून, योजनाओं और सदस्य सेवाओं की जानकारी अपनी भाषा में।",
+    chatTitle:"सहायक से पूछें", chatSub:"आधिकारिक स्रोतों पर आधारित जानकारी", ready:"तैयार", inputHint:"अपनी सहकारी संस्था के बारे में पूछें…", voiceInput:"आवाज़ से पूछें", send:"भेजें",
+    disclaimer:"सामान्य जानकारी। महत्वपूर्ण निर्णय संबंधित प्राधिकरण से जाँचें।", quickAccess:"त्वरित पहुँच", explore:"विषय देखें", viewLibrary:"ज्ञान संग्रह देखें",
+    nav:["सहायक","ज्ञान संग्रह","शिकायत डेस्क","मैदानी मार्गदर्शिका"], welcome:"सहकार सेतु में स्वागत है", greeting:"नमस्ते! मैं सहकारी नियमों, सरकारी योजनाओं और सदस्य सेवाओं को समझने में मदद कर सकता हूँ। आप क्या जानना चाहते हैं?",
+    chips:["मेरी समिति पर कौन सा कानून लागू है?","फसल बीमा कैसे काम करता है?","शिकायत कैसे दर्ज करें?"],
+    assistant:"सहकार सेतु", sources:"आधिकारिक स्रोत", listen:"सुनें", you:"आप", ask:"इस विषय पर पूछें", open:"मार्गदर्शिका खोलें",
+    libraryIntro:"जानकारी और आधिकारिक संदर्भों के लिए विषय चुनें।",
+    grievanceIntro:"अपनी समिति या संबंधित प्राधिकरण के लिए निजी मसौदा बनाएँ। यहाँ से कुछ भेजा नहीं जाता।",
+    draftTitle:"शिकायत का मसौदा", jurisdiction:"समिति का प्रकार", choose:"प्रकार चुनें", state:"राज्य या क्षेत्र", stateHint:"जैसे गुजरात", issue:"क्या हुआ?", issueHint:"निजी पहचान के बिना घटना और तारीखें लिखें।", outcome:"अपेक्षित समाधान", outcomeHint:"समिति से क्या चाहते हैं?", download:"मसौदा डाउनलोड करें", draftNote:"जमा करने से पहले लागू प्रक्रिया जाँचें। संवेदनशील पहचान यहाँ न लिखें।", stateSoc:"राज्य सहकारी समिति", multiSoc:"बहु-राज्य सहकारी समिति", unsure:"पता नहीं",
+    guideIntro:"सदस्यों और मैदानी सहायकों के लिए व्यावहारिक जानकारी।", budgetTitle:"मौसमी बजट गणक", income:"अनुमानित आय (₹)", expenses:"अनुमानित खर्च (₹)", balance:"अनुमानित शेष", budgetNote:"केवल योजना के लिए अनुमान। सभी खर्च और आपात बचत पर विचार करें।",
+    hardwareTitle:"मैदानी व्यवस्था", hardwareText:"आधुनिक ब्राउज़र वाला फोन, टैबलेट या कंप्यूटर इस्तेमाल करें। आवाज़ के लिए माइक्रोफोन और स्पीकर या हेडसेट चाहिए। साझा कियोस्क पर हर उपयोग के बाद बातचीत और डाउनलोड हटाएँ।",
+    voiceTitle:"आवाज़ की उपलब्धता", voiceText:"आवाज़ पहचान और पढ़कर सुनाना ब्राउज़र तथा उपलब्ध आवाज़ों पर निर्भर है। कुछ ब्राउज़र आवाज़ ऑनलाइन सेवा को भेजते हैं। बिना माइक्रोफोन के लिख सकते हैं।",
+    voiceConfirm:"आवाज़ ब्राउज़र की ऑनलाइन सेवा को भेजी जा सकती है। जारी रखें?", voiceUnavailable:"इस ब्राउज़र में आवाज़ उपलब्ध नहीं है। कृपया लिखें।", voiceError:"आवाज़ शुरू नहीं हुई। कृपया लिखें।", listening:"सुन रहा है…",
+    requestError:"सहायक से संपर्क नहीं हुआ। फिर प्रयास करें।", draftSaved:"मसौदा डाउनलोड हुआ।", noSpeech:"इस ब्राउज़र में पढ़कर सुनाना उपलब्ध नहीं है।", draftHeading:"सहकारी शिकायत का मसौदा", date:"तारीख", type:"समिति का प्रकार", region:"राज्य या क्षेत्र", details:"समस्या", resolution:"अपेक्षित समाधान", draftMissing:"पहले आवश्यक जानकारी भरें।"
+  },
+  gu: {
+    brandSub:"સહકારી સહાયક", workspace:"કાર્યક્ષેત્ર", fieldReady:"ક્ષેત્ર માટે તૈયાર", fieldSub:"વેબ, મોબાઇલ અને અવાજ", initiative:"સહકારી જ્ઞાન કેન્દ્ર", workspaceTitle:"કાર્યક્ષેત્ર", language:"ભાષા",
+    heroLabel:"સહકારી જ્ઞાન કેન્દ્ર", heroTitle:"તમારી સહકારી સંસ્થા\nસમજો.", heroDesc:"કાયદા, યોજનાઓ અને સભ્ય સેવાઓની માહિતી તમારી ભાષામાં.",
+    chatTitle:"સહાયકને પૂછો", chatSub:"સત્તાવાર સ્ત્રોતો આધારિત માહિતી", ready:"તૈયાર", inputHint:"તમારી સહકારી સંસ્થા વિશે પૂછો…", voiceInput:"અવાજથી પૂછો", send:"મોકલો",
+    disclaimer:"સામાન્ય માહિતી. મહત્વના નિર્ણય માટે સંબંધિત સત્તાધિકારીને પૂછો.", quickAccess:"ઝડપી પહોંચ", explore:"વિષયો જુઓ", viewLibrary:"જ્ઞાન સંગ્રહ જુઓ",
+    nav:["સહાયક","જ્ઞાન સંગ્રહ","ફરિયાદ ડેસ્ક","ક્ષેત્ર માર્ગદર્શિકા"], welcome:"સહકાર સેતુમાં સ્વાગત છે", greeting:"નમસ્તે! હું સહકારી નિયમો, સરકારી યોજનાઓ અને સભ્ય સેવાઓ સમજવામાં મદદ કરી શકું છું. તમે શું જાણવા માંગો છો?",
+    chips:["મારી મંડળી પર કયો કાયદો લાગુ પડે છે?","પાક વીમો કેવી રીતે કામ કરે છે?","ફરિયાદ કેવી રીતે કરવી?"],
+    assistant:"સહકાર સેતુ", sources:"સત્તાવાર સ્ત્રોતો", listen:"સાંભળો", you:"તમે", ask:"આ વિષય વિશે પૂછો", open:"માર્ગદર્શિકા ખોલો",
+    libraryIntro:"માહિતી અને સત્તાવાર સંદર્ભો માટે વિષય પસંદ કરો.",
+    grievanceIntro:"મંડળી અથવા યોગ્ય સત્તાધિકારી માટે ખાનગી મુસદ્દો બનાવો. અહીંથી કંઈ મોકલાતું નથી.",
+    draftTitle:"ફરિયાદનો મુસદ્દો", jurisdiction:"મંડળીનો પ્રકાર", choose:"પ્રકાર પસંદ કરો", state:"રાજ્ય અથવા વિસ્તાર", stateHint:"જેમ કે ગુજરાત", issue:"શું થયું?", issueHint:"વ્યક્તિગત ઓળખ વિના ઘટના અને તારીખો લખો.", outcome:"ઇચ્છિત ઉકેલ", outcomeHint:"મંડળી શું કરે તે ઇચ્છો છો?", download:"મુસદ્દો ડાઉનલોડ કરો", draftNote:"સબમિટ કરતાં પહેલાં લાગુ પ્રક્રિયા તપાસો. સંવેદનશીલ ઓળખ અહીં ન લખો.", stateSoc:"રાજ્ય સહકારી મંડળી", multiSoc:"બહુ-રાજ્ય સહકારી મંડળી", unsure:"ખબર નથી",
+    guideIntro:"સભ્યો અને ક્ષેત્ર સહાયકો માટે વ્યવહારુ માહિતી.", budgetTitle:"મોસમી બજેટ ગણક", income:"અપેક્ષિત આવક (₹)", expenses:"અપેક્ષિત ખર્ચ (₹)", balance:"અંદાજિત બાકી", budgetNote:"આયોજન માટેનો અંદાજ. બધા ખર્ચ અને આપત્કાળની બચત ધ્યાનમાં લો.",
+    hardwareTitle:"ક્ષેત્રની વ્યવસ્થા", hardwareText:"આધુનિક બ્રાઉઝરવાળો ફોન, ટેબ્લેટ અથવા કમ્પ્યુટર વાપરો. અવાજ માટે માઇક્રોફોન અને સ્પીકર અથવા હેડસેટ જોઈએ. સહિયારા કિઓસ્ક પર દરેક ઉપયોગ પછી વાતચીત અને ડાઉનલોડ દૂર કરો.",
+    voiceTitle:"અવાજની ઉપલબ્ધતા", voiceText:"અવાજ ઓળખ અને વાંચી સંભળાવવું બ્રાઉઝર તથા ઉપલબ્ધ અવાજો પર આધારિત છે. કેટલાક બ્રાઉઝર અવાજ ઑનલાઇન સેવાને મોકલે છે. માઇક્રોફોન વિના લખી શકાય છે.",
+    voiceConfirm:"અવાજ બ્રાઉઝરની ઑનલાઇન સેવાને મોકલાઈ શકે છે. ચાલુ રાખશો?", voiceUnavailable:"આ બ્રાઉઝરમાં અવાજ ઉપલબ્ધ નથી. કૃપા કરીને લખો.", voiceError:"અવાજ શરૂ થયો નથી. કૃપા કરીને લખો.", listening:"સાંભળું છું…",
+    requestError:"સહાયક સાથે જોડાણ થયું નથી. ફરી પ્રયાસ કરો.", draftSaved:"મુસદ્દો ડાઉનલોડ થયો.", noSpeech:"આ બ્રાઉઝરમાં વાંચી સંભળાવવું ઉપલબ્ધ નથી.", draftHeading:"સહકારી ફરિયાદનો મુસદ્દો", date:"તારીખ", type:"મંડળીનો પ્રકાર", region:"રાજ્ય અથવા વિસ્તાર", details:"સમસ્યા", resolution:"ઇચ્છિત ઉકેલ", draftMissing:"પહેલાં જરૂરી માહિતી ભરો."
+  }
+};
+labels.en.newChat = "New chat";
+labels.hi.newChat = "नई बातचीत";
+labels.gu.newChat = "નવી વાતચીત";
+labels.en.aiNotice = "Hosted AI is enabled. Questions with a matching topic may be sent to OpenAI. Avoid sharing personal information.";
+labels.hi.aiNotice = "ऑनलाइन AI चालू है। विषय से जुड़े प्रश्न OpenAI को भेजे जा सकते हैं। निजी जानकारी साझा न करें।";
+labels.gu.aiNotice = "ઑનલાઇન AI ચાલુ છે. વિષય સાથે મેળ ખાતા પ્રશ્નો OpenAIને મોકલાઈ શકે છે. વ્યક્તિગત માહિતી આપશો નહીં.";
+let lang = "en", page = "assistant", busy = false, history = [], hosted = false;
+const t = () => labels[lang];
+const navPages = ["assistant","library","grievance","guide"];
+const navIcons = ["chat","book","message","sprout"];
+function hydrateIcons(root = document) {
+  root.querySelectorAll("[data-icon]").forEach(el => { el.innerHTML = icon(el.dataset.icon); });
+}
+function toast(message) {
+  const el = $("toast"); el.textContent = message; el.hidden = false;
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => { el.hidden = true; }, 4200);
+}
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function makeButton(text, cls, action, symbol) {
+  const b = el("button", cls); b.type = "button";
+  if (text) b.append(document.createTextNode(text));
+  if (symbol) b.insertAdjacentHTML("beforeend", icon(symbol));
+  b.addEventListener("click", action); return b;
+}
+function sourceLinks(ids) {
+  const wrap = el("div", "source-links");
+  ids.forEach(id => {
+    const src = typeof id === "string" ? sources[id] : id;
+    if (!src) return;
+    const a = el("a", "", src.name); a.href = src.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.insertAdjacentHTML("beforeend", icon("external")); wrap.append(a);
+  });
+  return wrap;
+}
+function navigate(next) {
+  page = next;
+  navPages.forEach(p => { $(p + "-page").hidden = p !== page; });
+  renderNav();
+  if (page !== "assistant") renderSecondary();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderNav() {
+  $("navigation").replaceChildren();
+  navPages.forEach((p, i) => {
+    const b = makeButton("", "nav-item" + (p === page ? " active" : ""), () => navigate(p));
+    b.innerHTML = icon(navIcons[i]); b.append(document.createTextNode(t().nav[i]));
+    if (p === page) b.setAttribute("aria-current", "page");
+    $("navigation").append(b);
+  });
+  $("current-page").textContent = t().nav[navPages.indexOf(page)];
+}
+function renderQuick() {
+  const box = $("quick-topics"); box.replaceChildren();
+  ["law","crop","grievance","finance"].forEach(id => {
+    const topic = topics.find(x => x.id === id);
+    const b = makeButton("", "topic-button", () => askTopic(topic));
+    const i = el("span","topic-icon"); i.innerHTML = icon(topic.icon);
+    const copy = el("span","topic-copy"); copy.append(el("strong","",topic[lang].title), el("small","",topic[lang].short));
+    b.append(i, copy); b.insertAdjacentHTML("beforeend", icon("right")); box.append(b);
+  });
+}
+function speak(text) {
+  if (!("speechSynthesis" in window)) return toast(t().noSpeech);
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = ({en:"en-IN",hi:"hi-IN",gu:"gu-IN"})[lang];
+  window.speechSynthesis.speak(utterance);
+}
+function addAssistant(container, title, text, refs = []) {
+  const msg = el("div","message assistant");
+  const avatar = el("div","avatar"); avatar.innerHTML = icon("spark");
+  const bubble = el("div","bubble"); bubble.append(el("div","message-meta",title), el("p","bubble-text",text));
+  if (refs.length) bubble.append(sourceLinks(refs));
+  if (refs.length) {
+    const read = makeButton(t().listen, "text-link", () => speak(text), "volume");
+    read.style.marginTop = "8px"; bubble.append(read);
+  }
+  msg.append(avatar,bubble); container.append(msg);
+}
+function renderMessages() {
+  const box = $("messages"); box.replaceChildren();
+  $("new-chat").hidden = !history.length;
+  $("new-chat").disabled = busy;
+  addAssistant(box,t().welcome,t().greeting);
+  if (!history.length) {
+    const chips = el("div","suggestions");
+    t().chips.forEach(q => chips.append(makeButton(q,"chip",() => sendQuestion(q))));
+    box.append(chips);
+  }
+  history.forEach(item => {
+    if (item.kind === "user") {
+      const msg = el("div","message user"); const bubble = el("div","bubble");
+      bubble.append(el("p","bubble-text",item.text)); msg.append(bubble); box.append(msg);
+    } else {
+      const topic = topics.find(x => x.id === item.topic);
+      const text = item.lang !== lang && topic ? topic[lang].answer : item.text;
+      addAssistant(box,t().assistant,text,item.sources || []);
+    }
+  });
+  if (history.length) box.scrollTop = box.scrollHeight;
+}
+async function sendQuestion(question, topic = null) {
+  const q = question.trim(); if (!q || busy) return;
+  const requestLang = lang;
+  history.push({kind:"user",text:q}); $("question").value = ""; busy = true; $("send").disabled = true;
+  renderMessages();
+  try {
+    let data;
+    if (window.SAHAKAR_OFFLINE) {
+      data = localAnswer(q, requestLang, topic);
+    } else {
+      const response = await fetch("/api/chat", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q,lang:requestLang,topic})});
+      if (!response.ok) throw new Error("Request failed");
+      data = await response.json();
+    }
+    history.push({kind:"assistant",text:data.text,topic:data.topic,sources:data.sources,lang:requestLang});
+  } catch {
+    history.push({kind:"assistant",text:t().requestError,sources:[],lang});
+    toast(t().requestError);
+  } finally {
+    busy = false; $("send").disabled = false; renderMessages();
+  }
+}
+function askTopic(topic) {
+  navigate("assistant"); sendQuestion(t().ask + ": " + topic[lang].title, topic.id);
+}
+function heading(title, description) {
+  const h = el("div","page-heading"); h.append(el("div","small-label",t().workspace),el("h1","",title),el("p","",description)); return h;
+}
+function renderSecondary() {
+  const l = t();
+  if (page === "library") {
+    const box = $("library-page"); box.replaceChildren(heading(l.nav[1],l.libraryIntro));
+    const grid = el("div","library-grid");
+    topics.forEach(topic => {
+      const card = el("article","surface library-card"); const ico = el("div","topic-icon"); ico.innerHTML = icon(topic.icon);
+      card.append(ico,el("h2","",topic[lang].title),el("p","",topic[lang].answer),sourceLinks(topic.sources),
+        makeButton(l.ask,"text-link",() => askTopic(topic),"arrow")); grid.append(card);
+    });
+    box.append(grid);
+  } else if (page === "grievance") renderGrievance();
+  else if (page === "guide") renderGuide();
+}
+function field(label, control) {
+  const wrap = el("label","",label); wrap.append(control); return wrap;
+}
+let draft = {type:"",state:"",issue:"",outcome:""};
+function renderGrievance() {
+  const l = t(), box = $("grievance-page");
+  box.replaceChildren(heading(l.nav[2],l.grievanceIntro));
+  const card = el("div","surface"); card.append(el("h2","",l.draftTitle),el("p","",l.draftNote));
+  const form = el("form","form-grid");
+  const select = el("select"); select.required = true;
+  [["",l.choose],["state",l.stateSoc],["multi",l.multiSoc],["unknown",l.unsure]].forEach(([value,label]) => {
+    const opt = el("option","",label); opt.value = value; select.append(opt);
+  });
+  select.value = draft.type; select.addEventListener("change", () => { draft.type = select.value; });
+  form.append(field(l.jurisdiction,select));
+  [["state",l.state,l.stateHint],["issue",l.issue,l.issueHint],["outcome",l.outcome,l.outcomeHint]].forEach(([key,label,hint]) => {
+    const input = el(key === "state" ? "input" : "textarea");
+    input.required = true; input.placeholder = hint; input.maxLength = key === "state" ? 100 : 2000;
+    if (key !== "state") input.rows = 3;
+    input.value = draft[key]; input.addEventListener("input", () => { draft[key] = input.value; });
+    form.append(field(label,input));
+  });
+  const save = el("button","primary-button",l.download); save.type = "submit"; form.append(save);
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const type = ({state:l.stateSoc,multi:l.multiSoc,unknown:l.unsure})[draft.type];
+    const content = [l.draftHeading, l.date + ": " + new Date().toLocaleDateString(), l.type + ": " + type, l.region + ": " + draft.state, "", l.details + ":\n" + draft.issue, "", l.resolution + ":\n" + draft.outcome, "", l.draftNote].join("\n");
+    const url = URL.createObjectURL(new Blob([content],{type:"text/plain;charset=utf-8"}));
+    const a = el("a"); a.href = url; a.download = "cooperative-grievance-draft.txt"; a.click();
+    setTimeout(() => URL.revokeObjectURL(url),1000); toast(l.draftSaved);
+  });
+  card.append(form); box.append(card);
+}
+let budget = {income:"",expenses:""};
+function renderGuide() {
+  const l = t(), box = $("guide-page");
+  box.replaceChildren(heading(l.nav[3],l.guideIntro));
+  const stack = el("div","secondary-stack"), calc = el("div","surface");
+  calc.append(el("h2","",l.budgetTitle),el("p","",l.budgetNote));
+  const form = el("div","form-grid"), result = el("strong");
+  function update() { result.textContent = l.balance + ": " + new Intl.NumberFormat(lang === "en" ? "en-IN" : lang + "-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(Number(budget.income || 0) - Number(budget.expenses || 0)); }
+  [["income",l.income],["expenses",l.expenses]].forEach(([key,label]) => {
+    const input = el("input"); input.type = "number"; input.min = "0"; input.step = "0.01"; input.value = budget[key]; input.placeholder = "0";
+    input.addEventListener("input", () => { budget[key] = Math.max(0,Number(input.value || 0)); update(); });
+    form.append(field(label,input));
+  });
+  update(); form.append(result); calc.append(form); stack.append(calc);
+  [[l.hardwareTitle,l.hardwareText],[l.voiceTitle,l.voiceText]].forEach(([title,body]) => {
+    const card = el("div","surface"); card.append(el("h2","",title),el("p","",body)); stack.append(card);
+  });
+  box.append(stack);
+}
+function localize() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(node => {
+    const key = node.dataset.i18n; if (t()[key] !== undefined) node.textContent = t()[key];
+  });
+  document.querySelectorAll("[data-placeholder]").forEach(node => { node.placeholder = t()[node.dataset.placeholder]; });
+  $("question").setAttribute("aria-label",t().inputHint);
+  $("mic").setAttribute("aria-label",t().voiceInput);
+  $("ai-notice").textContent = t().aiNotice;
+  $("ai-notice").hidden = !hosted;
+  renderNav(); renderQuick(); renderMessages();
+  if (page !== "assistant") renderSecondary();
+}
+$("language").addEventListener("change", e => { lang = e.target.value; localize(); });
+$("all-topics").addEventListener("click", () => navigate("library"));
+$("new-chat").addEventListener("click", () => {
+  if (busy) return;
+  history = []; $("question").value = "";
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  renderMessages();
+});
+$("chat-form").addEventListener("submit", e => { e.preventDefault(); sendQuestion($("question").value); });
+$("question").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendQuestion($("question").value); } });
+let recognition = null;
+$("mic").addEventListener("click", () => {
+  if (recognition) { recognition.stop(); return; }
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) return toast(t().voiceUnavailable);
+  if (!window.confirm(t().voiceConfirm)) return;
+  try {
+    recognition = new SpeechRecognition();
+    recognition.lang = ({en:"en-IN",hi:"hi-IN",gu:"gu-IN"})[lang];
+    recognition.interimResults = false;
+    recognition.onresult = e => { $("question").value = e.results[0][0].transcript; $("question").focus(); };
+    recognition.onerror = () => toast(t().voiceError);
+    recognition.onend = () => { recognition = null; $("mic").classList.remove("listening"); };
+    recognition.start(); $("mic").classList.add("listening"); toast(t().listening);
+  } catch { recognition = null; toast(t().voiceError); }
+});
+hydrateIcons(); localize();
+if (!window.SAHAKAR_OFFLINE) {
+  fetch("/api/status").then(r => r.json()).then(data => {
+    hosted = data.mode === "optional-ai"; $("ai-notice").hidden = !hosted;
+  }).catch(() => {});
+}
+
+</script>
+</body>
+</html>
